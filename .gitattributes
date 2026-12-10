@@ -1,0 +1,21 @@
+* text=auto
+
+*.cpp text
+*.hpp text
+*.h text
+*.md text
+*.yml text
+*.yaml text
+*.ini text
+*.txt text
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.tga binary
+*.tiff binary
+*.exe binary

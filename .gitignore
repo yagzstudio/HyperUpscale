@@ -1,0 +1,52 @@
+# --- Derleme çıktıları ---
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+/build/
+/dist/
+/out/
+/bin/
+
+# --- IDE / editör ---
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj
+*.vcxproj.*
+
+# --- Profiller ve üretilen görseller ---
+*.ini
+!profiles/*.ini
+*_up_*.png
+*_up_*.jpg
+*_up_*.jpeg
+*_up_*.bmp
+*_up_*.tga
+*_up_*.tiff
+
+# --- Geçici / yerel test dosyaları ---
+/test_input/
+/samples/
+*.log
+*.tmp
+*.bak
+
+# --- İşletim sistemi gereksizleri ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Kazara kopyalanmış sistem dosyaları ---
+/cmd.exe
+
+# --- Projeyle ilgisiz kişisel dosyalar ---
+/ms-melih.pptx

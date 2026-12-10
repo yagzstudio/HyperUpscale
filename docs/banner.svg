@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="HyperUpscaler">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0d"/>
+      <stop offset="1" stop-color="#17171c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8a8a96"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#26262e" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Sol üst köşe vurgusu -->
+  <rect x="0" y="0" width="6" height="340" fill="#eeeeF2"/>
+
+  <!-- Piksel bloğu -->
+  <g transform="translate(96,84)">
+    <rect x="0" y="0" width="40" height="40" fill="#2a2a32"/>
+    <rect x="40" y="0" width="40" height="40" fill="#3a3a46"/>
+    <rect x="0" y="40" width="40" height="40" fill="#3a3a46"/>
+    <rect x="40" y="40" width="40" height="40" fill="#eeeeF2"/>
+    <rect x="80" y="40" width="40" height="40" fill="#b9b9c4"/>
+    <rect x="40" y="80" width="40" height="40" fill="#b9b9c4"/>
+    <rect x="80" y="80" width="40" height="40" fill="#5a5a68"/>
+  </g>
+
+  <text x="250" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="74" font-weight="700" fill="url(#accent)" letter-spacing="0.5">HYPER-UPSCALER</text>
+  <text x="253" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="400" fill="#8a8a96">Native C++17 Win32 Image Upscaler</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#c9c9d2">
+    <rect x="253" y="234" width="150" height="34" rx="4" fill="#1a1a1f" stroke="#2a2a32"/>
+    <text x="328" y="256" text-anchor="middle">9 kernel</text>
+
+    <rect x="415" y="234" width="170" height="34" rx="4" fill="#1a1a1f" stroke="#2a2a32"/>
+    <text x="500" y="256" text-anchor="middle">Linear-light</text>
+
+    <rect x="597" y="234" width="150" height="34" rx="4" fill="#1a1a1f" stroke="#2a2a32"/>
+    <text x="672" y="256" text-anchor="middle">CAS + USM</text>
+
+    <rect x="759" y="234" width="210" height="34" rx="4" fill="#1a1a1f" stroke="#2a2a32"/>
+    <text x="864" y="256" text-anchor="middle">Batch &amp; Clipboard</text>
+  </g>
+
+  <text x="1210" y="306" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#5d5d6b">Windows 10/11 · x64</text>
+</svg>
