@@ -1,64 +1,56 @@
-🇹🇷 [Türkçe](README.md) | 🇬🇧 **English**
+<div align="center">
 
-# HyperUpscaler
+# 🖼️ HyperUpscaler
 
-![HyperUpscaler banner](docs/banner.svg)
+**A high-quality image upscaler for Windows, written in pure Win32 + C++17 with zero external dependencies.**
 
-A high-quality image upscaling application written in **pure Win32 API + C++17** with no external runtime dependencies. Compiles into a single `.exe`; no Qt, .NET, or OpenCV required.
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Build](https://img.shields.io/badge/build-MinGW--w64%20%7C%20TDM--GCC-success?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows)](https://github.com/yagzstudio/HyperUpscale)
-[![Language](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)](https://isocpp.org/)
-[![Compiler](https://img.shields.io/badge/build-MinGW--w64%20%7C%20TDM--GCC-success)](https://www.mingw-w64.org/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+🇹🇷 [Türkçe](README.md) · 🇬🇧 **English**
+
+</div>
 
 ---
 
-## Highlights
+## 🎯 Overview
 
-- **9 resampling kernels** — Lanczos, Catmull-Rom, Mitchell-Netravali (custom B/C), Hermite, Bilinear, Nearest, Blackman-Sinc, Spline36, and Box.
-- **Accurate color pipeline** — linear-light processing, premultiplied alpha, and anti-ringing clamp to reduce halos and color shifts.
-- **Iterative upscaling** — 2x steps with inter-pass CAS at large scale factors for cleaner edges.
-- **Pre-processing** — 3×3 median (hot pixel removal), bilateral denoising, and chromatic aberration (CA) correction.
-- **Post-processing** — AMD FidelityFX CAS (overdrive above 1.0), unsharp mask, contrast, vibrance, and film grain.
-- **5 preview modes** — Original, Upscaled, Before/After (draggable split curtain), 1:1 detail (pan/zoom), and Difference Map.
-- **Batch processing** — multi-file selection or drag-and-drop with automatic saving.
-- **Clipboard support** — paste with `Ctrl+V`, copy result with `Ctrl+C`.
-- **Profile system** — save / load all settings as `.ini` files.
+HyperUpscaler enlarges images up to 16x (32x with the exaggeration lock unlocked) and ships as a single native `.exe`. No Qt, no .NET, no OpenCV — only the `stb` single-header libraries for image I/O.
+
+## ✨ Features
+
+- **9 resampling kernels** — Lanczos, Catmull-Rom, Mitchell-Netravali (custom B/C), Hermite, Bilinear, Nearest, Blackman-Sinc, Spline36 and Box.
+- **Correct color pipeline** — Linear-light processing, premultiplied alpha and anti-ringing clamp reduce halos and color shifts.
+- **Iterative upscaling** — 2x steps with inter-pass CAS for cleaner edges at large factors.
+- **Pre-processing** — 3×3 median (hot pixels), bilateral denoise, chromatic aberration correction.
+- **Post-processing** — AMD FidelityFX CAS (overdrive), unsharp mask, contrast, vibrance, film grain.
+- **5 preview modes** — Original, Upscaled, Before/After (draggable divider), 1:1 detail (pan/zoom), Difference map.
+- **Batch processing** — Multi-file selection or drag-and-drop with automatic saving.
+- **Clipboard** — `Ctrl+V` to paste, `Ctrl+C` to copy the result.
+- **Profile system** — Save/load every setting as `.ini`.
 - **Live histogram** — RGB + luma, 256 levels.
-- **Multi-threaded** — automatic parallelization with `std::thread` based on core count.
-- **Scale factor up to 16x** (32x / 32768 px with overkill lock disabled), target size up to 16384 px.
-- **Dependency-free output** — PNG, JPEG, BMP, TGA, and RGBA-supported TIFF (built-in writer).
+- **Multi-threaded** — Automatic parallelism via `std::thread`.
+- **Dependency-free output** — PNG, JPEG, BMP, TGA and TIFF (RGBA).
 
----
-
-## Interface
-
-- **Left panel (scrollable):** source selection, preset profiles, size/scale factor, algorithm and filter settings, output format.
-- **Top bar:** `Upscale Başlat` (Start Upscale), `İptal` (Cancel), `Kaydet` (Save), `Kopyala` (Copy), `Klasörde Göster` (Show in Folder), and 5 view tabs.
-- **Center canvas:** preview; drag the curtain in split view, zoom with the mouse wheel in 1:1 mode.
-- **Bottom bar:** status messages, duration/speed info, and live histogram.
-
-> Note: The UI language is Turkish; in-code comments are also written in Turkish.
-
----
-
-## Algorithms
+## 🧠 Algorithms
 
 | Algorithm | Character | Typical use |
 |---|---|---|
-| **Lanczos** (2–6 lobes) | Sharpest, slight ringing tendency | Photos, landscapes |
-| **Catmull-Rom** | Balanced sharpness, low artifacts | General purpose (default) |
-| **Mitchell-Netravali** | Smoothing with adjustable B/C | Portraits, noisy sources |
-| **Hermite** | Ringing-free, soft | Small scale factors |
-| **Bilinear** | Very fast, soft | Previews, quick jobs |
-| **Nearest** | Preserves pixels | Pixel art, UI/icons |
-| **Blackman-Sinc** | Clean sharpness, low ringing | Detailed photography |
-| **Spline36** | Sharp and clean for video/anime | Anime, cartoons |
-| **Box** | Averaging / downscaling | Downscaling, textures |
+| **Lanczos** (2–6 lobes) | Sharpest, slight ringing | Photos, landscapes |
+| **Catmull-Rom** | Balanced sharpness | General purpose (default) |
+| **Mitchell-Netravali** | Adjustable B/C smoothing | Portraits, noisy sources |
+| **Hermite** | Ringing-free, soft | Small factors |
+| **Bilinear** | Very fast, smooth | Preview, quick jobs |
+| **Nearest** | Keeps pixels crisp | Pixel art, UI/icons |
+| **Blackman-Sinc** | Clean sharpness, low ringing | Detailed photos |
+| **Spline36** | Sharp and clean for video | Anime, cartoons |
+| **Box** | Averaging / shrinking | Downscale, textures |
 
-### Processing pipeline
+### Pipeline
 
-```
+```text
 Source image
   └─ (optional) 3×3 median → bilateral denoise → CA correction
       └─ Iterative 2x resize (selected kernel)
@@ -67,105 +59,80 @@ Source image
                   └─ PNG / JPEG / BMP / TGA / TIFF
 ```
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for detailed technical notes.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for technical details.
 
----
+## 🚀 Install
 
-## Quick Start
+### Prebuilt binary
 
-### Prebuilt `.exe`
-
-1. Download `HyperUpscaler.exe` from the [Releases](https://github.com/yagzstudio/HyperUpscale/releases) page.
+1. Download `HyperUpscaler.exe` from [Releases](https://github.com/yagzstudio/HyperUpscale/releases).
 2. Run it — no installation required.
 
-> Targets Windows 10/11 x64 only.
+> Windows 10/11 x64 only.
 
-### Building from source
+### Build from source
 
-Requirement: **MinGW-w64** or **TDM-GCC** (`g++` with C++17 support).
+Requires **MinGW-w64** or **TDM-GCC** (C++17 `g++`).
 
 ```bat
 git clone https://github.com/yagzstudio/HyperUpscale.git
 cd HyperUpscale
-```
-
-```bat
 g++ -std=c++17 -O3 -march=native main.cpp -o HyperUpscaler.exe ^
     -mwindows -lcomdlg32 -lgdi32 -lshell32
 ```
 
-- `-march=native` compiles only for your own machine. Remove it for a distributable binary.
-- If a single-file, static executable is desired:
+Drop `-march=native` for a distributable binary. For a static single-file build add `-static -static-libgcc -static-libstdc++`.
 
-```bat
-g++ -std=c++17 -O2 main.cpp -o HyperUpscaler.exe ^
-    -mwindows -lcomdlg32 -lgdi32 -lshell32 ^
-    -static -static-libgcc -static-libstdc++
-```
+Windows script: [`build.bat`](build.bat) · CMake: `cmake -B build -G "MinGW Makefiles" && cmake --build build --config Release`
 
-Ready-to-use script on Windows: [`build.bat`](build.bat)
-
-### With CMake
-
-```bat
-cmake -B build -G "MinGW Makefiles"
-cmake --build build --config Release
-```
-
-The CMake configuration is in [`CMakeLists.txt`](CMakeLists.txt); MSVC can also be tried, though MinGW-w64 is officially tested.
-
----
-
-## Usage
+## 🎮 Usage
 
 ### Single image
 
-1. Click **Görsel Seç** (Select Image), paste from clipboard, or drag-and-drop onto the window.
-2. Choose a scale factor (2x–16x) or a custom pixel size.
-3. Apply a preset profile or adjust the algorithm/filters manually.
-4. **Upscale Başlat** (Start Upscale) (`Space`).
-5. Save the result (`Ctrl+S`) or copy to clipboard (`Ctrl+C`).
+1. **Open Image**, paste from clipboard, or drag-and-drop onto the window.
+2. Pick a factor (2x–16x) or a custom pixel size.
+3. Apply a preset or tune algorithms/filters manually.
+4. Press **Start Upscale** (`Space`).
+5. Save (`Ctrl+S`) or copy to clipboard (`Ctrl+C`).
 
-### Batch processing
+### Batch
 
-- Select multiple files with **Toplu İşlem** (Batch Process) or drop multiple files onto the window.
-- Results are saved next to the source file as `name_up_WxH.<ext>`.
-- Can be canceled during processing with `Esc`.
+- Choose **Batch** and select multiple files, or drop several files onto the window.
+- Results are written next to the source as `name_up_WxH.<ext>`.
+- Press `Esc` to cancel.
 
-### Preset profiles
+### Presets
 
-| Profile | What it does |
+| Preset | What it does |
 |---|---|
-| **Fotoğraf** (Photo) | Catmull-Rom + linear-light + iterative upscaling + CAS |
-| **Ultra Detay** (Ultra Detail) | Lanczos 4 lobes + USM + strong CAS |
+| **Photo** | Catmull-Rom + linear-light + iterative upscaling + CAS |
+| **Ultra Detail** | Lanczos 4-lobe + USM + strong CAS |
 | **Anime** | Spline36 + strong anti-ringing + denoise |
-| **Pixel Art** | Nearest, color processing disabled |
-| **Hız Canavarı** (Speed Demon) | Bilinear + light CAS |
+| **Pixel Art** | Nearest, color processing off |
+| **Speed Demon** | Bilinear + light CAS |
 
-Sample preset profiles: [`profiles/`](profiles/)
+Sample profiles live in [`profiles/`](profiles/).
 
-### Keyboard shortcuts
+### Shortcuts
 
-| Shortcut | Function |
+| Key | Action |
 |---|---|
 | `Ctrl+O` | Open image |
 | `Ctrl+S` | Save |
 | `Ctrl+V` | Paste from clipboard |
-| `Ctrl+C` | Copy result to clipboard |
+| `Ctrl+C` | Copy result |
 | `Space` | Start upscale |
-| `Esc` | Cancel operation |
-| `1` – `5` | View modes |
+| `Esc` | Cancel |
+| `1` – `5` | Preview modes |
 
----
+## 📂 Project layout
 
-## Project Structure
-
-```
+```text
 HyperUpscale/
 ├─ main.cpp                 # Win32 UI, async worker, preview, clipboard
 ├─ engine.hpp               # Upscale engine, filters, I/O, INI profiles
-├─ stb_image.h              # Image reading (stb)
-├─ stb_image_write.h        # PNG/JPEG/BMP/TGA writing (stb)
+├─ stb_image.h              # Image decoding (stb)
+├─ stb_image_write.h        # PNG/JPEG/BMP/TGA encoding (stb)
 ├─ CMakeLists.txt
 ├─ build.bat
 ├─ profiles/                # Sample .ini profiles
@@ -175,52 +142,21 @@ HyperUpscale/
 └─ .github/workflows/build.yml
 ```
 
----
+## ⚡ Performance notes
 
-## Performance Notes
+- Peak memory is roughly `width × height × 4 bytes × 2.3` including intermediate buffers.
+- Target size and **estimated RAM** are shown live in the UI.
+- 32 GB RAM is recommended for very large (8K+) outputs; the limit is 16384 px with the exaggeration lock off.
+- Disabling iterative upscaling is faster but lowers quality at large factors.
+- A thread count of `0` uses all logical cores.
 
-- Approximate target memory requirement: `width × height × 4 bytes × 2.3` (including intermediate buffers).
-- Target dimensions and **estimated RAM** are shown live in the interface.
-- For large outputs (e.g. 8K+), 32 GB RAM is recommended; the upper limit is 16384 px when `Abartı Kilidi` (Overkill Lock) is off.
-- Disabling iterative upscaling improves speed but reduces quality at very large scale factors.
-- Setting threads to `0` uses all logical cores.
-
-## Known Limitations
+## ⚠️ Known limitations
 
 - Windows only (Win32 API).
-- EXIF orientation metadata is not read; rotated phone photos may appear with incorrect orientation.
-- 16-bit / HDR images are downconverted to 8-bit RGBA.
-- Preview is rendered with GDI; for very large images, the canvas displays a 1400 px preview.
+- EXIF orientation is ignored; rotated phone photos may appear sideways.
+- 16-bit / HDR images are reduced to 8-bit RGBA.
+- Preview is drawn with GDI; very large images are shown through a 1400 px preview.
 
----
+## 📜 License
 
-## Contributing
-
-Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and submit your changes via a PR.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Acknowledgments
-
-- [stb](https://github.com/nothings/stb) — image reading/writing.
-- Contrast-adaptive sharpening implementation inspired by AMD FidelityFX **CAS**.
-- The Win32 community and all contributors.
-
----
-
-<details>
-<summary><b>English summary</b></summary>
-
-HyperUpscaler is a dependency-free, native Windows image upscaler written in C++17 with the Win32 API. It ships nine resampling kernels, a linear-light pipeline with premultiplied alpha and anti-ringing, iterative 2x upscaling with inter-pass CAS, pre-processing (median/bilateral/CA), post-processing (CAS, USM, contrast, vibrance, grain), batch processing, clipboard support, `.ini` profiles and five preview modes.
-
-Build with MinGW-w64:
-
-```bat
-g++ -std=c++17 -O3 main.cpp -o HyperUpscaler.exe -mwindows -lcomdlg32 -lgdi32 -lshell32
-```
-
-Licensed under MIT.
-
-</details>
+MIT — see [LICENSE](LICENSE). Image I/O by [stb](https://github.com/nothings/stb); sharpening inspired by AMD FidelityFX CAS.
