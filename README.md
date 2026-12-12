@@ -1,3 +1,4 @@
+🇹🇷 **Türkçe** | 🇬🇧 [English](README.en.md)
 # HyperUpscaler
 
 ![HyperUpscaler banner](docs/banner.svg)
